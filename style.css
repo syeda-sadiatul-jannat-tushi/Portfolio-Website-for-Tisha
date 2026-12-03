@@ -1,0 +1,612 @@
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #1b365d;
+    --surface: #214675;
+    --line: #426a92;
+    --text: #f4fbff;
+    --muted: #c4ddeb;
+    --accent: #a0e0ef;
+    --bright: #60c1e5;
+    --max: 1080px;
+}
+
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at 70% 5%,
+            #005a9c 0,
+            transparent 35%), var(--bg);
+
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #a0e0ef;
+    outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 6vw, 4.9rem);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.7rem;
+}
+
+p {
+    color: var(--muted);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.wrap {
+    width: min(var(--max), calc(100% - 3rem));
+    margin-inline: auto;
+}
+
+.skip {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    background: var(--surface);
+    padding: 0.7rem;
+    z-index: 100;
+}
+
+.skip:focus {
+    top: 1rem;
+}
+
+
+/* =========================================
+   3. NAVIGATION BAR
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #1b365df2;
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 68px;
+}
+
+.brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.brand span,
+.hero h1 span {
+    color: var(--bright);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-toggle {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   4. HERO SECTION
+========================================= */
+
+.hero {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.6fr) minmax(0, 1fr);
+
+    align-items: center;
+    gap: 3rem;
+    padding: 6rem 0 3.5rem;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.8rem;
+}
+
+.role {
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.intro {
+    max-width: 58ch;
+}
+
+
+/* =========================================
+   5. PROFILE IMAGE
+   Edit this section to customize your photo
+========================================= */
+
+.hero-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.profile-photo {
+    display: block;
+
+    /* Image size */
+    width: 320px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    /* Image cropping */
+    object-fit: cover;
+    object-position: center 36%;
+
+    /* Circular shape */
+    border-radius: 50%;
+
+    /* Blue border */
+    border: 4px solid var(--bright);
+
+    /* Glowing effect */
+    box-shadow:
+        0 0 25px rgba(96, 193, 229, 0.35),
+        0 0 60px rgba(96, 193, 229, 0.15);
+
+    /* Smooth animation */
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Image hover effect */
+
+.profile-photo:hover {
+    transform: scale(1.04);
+
+    box-shadow:
+        0 0 35px rgba(96, 193, 229, 0.5),
+        0 0 80px rgba(96, 193, 229, 0.2);
+}
+
+/* Text below profile picture */
+
+.hero-art p {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    margin: 1.5rem 0 0;
+}
+
+
+
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    border: 1px solid #60c1e5;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.65rem 1.1rem;
+    border-radius: 9px;
+    font-weight: 650;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn.primary {
+    background: var(--accent);
+    color: #1b365d;
+    border-color: transparent;
+}
+
+.btn:hover {
+    background: #005a9c;
+    transform: translateY(-2px);
+}
+
+.btn.primary:hover {
+    background: #c4eff8;
+}
+
+
+/* =========================================
+   7. STATISTICS SECTION
+========================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    margin-bottom: 2rem;
+}
+
+.stats div {
+    padding: 1.25rem;
+    text-align: center;
+    display: grid;
+    gap: 0.25rem;
+}
+
+.stats div+div {
+    border-left: 1px solid var(--line);
+}
+
+.stats strong {
+    color: var(--accent);
+    font-size: clamp(1.2rem, 3vw, 1.85rem);
+    line-height: 1.1;
+}
+
+.stats span {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   8. GENERAL SECTIONS AND CARDS
+========================================= */
+
+section:not(.hero) {
+    padding: 3rem 0;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.5rem;
+    min-width: 0;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.panel:hover {
+    border-color: #60c1e5;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.panel p:last-child {
+    margin-bottom: 0;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.muted {
+    margin-top: 1rem;
+}
+
+
+/* =========================================
+   9. TECHNICAL SKILLS
+========================================= */
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tags span {
+    background: #005a9c;
+    border: 1px solid #376b95;
+    border-radius: 6px;
+    color: #e4f8ff;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.tags span:hover {
+    background: #376b95;
+    border-color: var(--bright);
+}
+
+
+/* =========================================
+   11. CONTACT SECTION
+========================================= */
+
+.contact.panel {
+    padding: 2.5rem;
+    margin: 3rem 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.contact .actions {
+    justify-content: center;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.contact-icon {
+    flex: 0 0 auto;
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.footer {
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   13. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        gap: 2rem;
+        padding-top: 4rem;
+    }
+
+    .profile-photo {
+        width: 260px;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+}
+
+
+/* =========================================
+   14. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+    .wrap {
+        width: calc(100% - 2rem);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2.5rem 0 2rem;
+        text-align: center;
+    }
+
+    /* Display profile image above introduction */
+
+    .hero-art {
+        grid-row: 1;
+        padding: 1rem;
+    }
+
+    .profile-photo {
+        width: 220px;
+        border-width: 3px;
+    }
+
+    .hero-art p {
+        font-size: 0.65rem;
+        margin-top: 1rem;
+    }
+
+    .intro {
+        margin-inline: auto;
+    }
+
+    .actions {
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        padding: 0.8rem 0;
+        gap: 0.75rem;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 0.8rem 1.2rem;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .stats div {
+        padding: 0.85rem 0.4rem;
+    }
+
+    .stats span {
+        font-size: 0.72rem;
+    }
+
+    .panel {
+        padding: 1.15rem;
+    }
+
+    .contact.panel {
+        padding: 1.5rem;
+    }
+
+    section:not(.hero) {
+        padding: 2rem 0;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   15. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+    .profile-photo:hover,
+    .btn:hover {
+        transform: none;
+    }
+
+}
+
